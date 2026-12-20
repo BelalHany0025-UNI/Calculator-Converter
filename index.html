@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator and Converter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Calculator</h1>
+    <button type="button" id="themeBtn" onclick="toggleTheme()">Dark / Light</button>
+</header>
+
+<main>
+    <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="showTab('calculatorSection', this)">Calculator</button>
+        <button type="button" class="tab-btn" onclick="showTab('converterSection', this)">Converter</button>
+    </div>
+
+    <section id="calculatorSection" class="active">
+        <div id="calculator">
+            <p id="display">0</p>
+
+            <div class="keys">
+                <button type="button" data-value="C">C</button>
+                <button type="button" data-value="⌫">⌫</button>
+                <button type="button" data-value="%">%</button>
+                <button type="button" class="operator-btn" data-value="÷">÷</button>
+
+                <button type="button" data-value="7">7</button>
+                <button type="button" data-value="8">8</button>
+                <button type="button" data-value="9">9</button>
+                <button type="button" class="operator-btn" data-value="×">×</button>
+
+                <button type="button" data-value="4">4</button>
+                <button type="button" data-value="5">5</button>
+                <button type="button" data-value="6">6</button>
+                <button type="button" class="operator-btn" data-value="-">-</button>
+
+                <button type="button" data-value="1">1</button>
+                <button type="button" data-value="2">2</button>
+                <button type="button" data-value="3">3</button>
+                <button type="button" class="operator-btn" data-value="+">+</button>
+
+                <button type="button" data-value="±">+/-</button>
+                <button type="button" data-value="0">0</button>
+                <button type="button" data-value=".">.</button>
+                <button type="button" class="operator-btn" data-value="=">=</button>
+            </div>
+        </div>
+
+        <div class="history-box">
+            <h2>History</h2>
+            <ul id="historyList"></ul>
+            <button type="button" id="clearHistoryBtn" onclick="clearHistory()">Clear History</button>
+        </div>
+    </section>
+
+    <section id="converterSection">
+        <div class="converter-box">
+            <form onsubmit="return false">
+                <h2>Unit Converter</h2>
+
+                <label>Enter value:</label>
+                <input type="number" id="unitInput" placeholder="Example: 100">
+                <small id="unitError"></small>
+
+                <label>Choose conversion:</label>
+                <select id="unitType">
+                    <option value="cm-inch">cm to inch</option>
+                    <option value="inch-cm">inch to cm</option>
+                    <option value="kg-lb">kg to lb</option>
+                    <option value="lb-kg">lb to kg</option>
+                    <option value="c-f">C to F</option>
+                    <option value="f-c">F to C</option>
+                </select>
+
+                <p id="unitResult">Result will show here</p>
+
+                <hr>
+
+                <h2>Currency Converter</h2>
+
+                <label>Enter amount:</label>
+                <input type="number" id="currencyInput" placeholder="Example: 100">
+                <small id="currencyError"></small>
+
+                <label>From:</label>
+                <select id="fromCurrency"></select>
+
+                <label>To:</label>
+                <select id="toCurrency"></select>
+
+                <p id="currencyResult">Result will show here</p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+:root {
+    --bg: #f2f2f2;
+    --card: #262626;
+    --display: #333333;
+    --btn: #4d4d4d;
+    --text: white;
+    --page-text: #222222;
+    --history-bg: white;
+    --history-text: #222222;
+    --border: #cccccc;
+    --orange: hsl(35, 100%, 55%);
+}
+
+body.dark {
+    --bg: #111111;
+    --card: #1a1a1a;
+    --display: #262626;
+    --btn: #333333;
+    --text: white;
+    --page-text: white;
+    --history-bg: #262626;
+    --history-text: white;
+    --border: #444444;
+    --orange: hsl(35, 100%, 55%);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--page-text);
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 420px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 0;
+}
+
+button {
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+}
+
+#themeBtn {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background-color: var(--history-bg);
+    color: var(--history-text);
+}
+
+main {
+    max-width: 420px;
+    margin: auto;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 15px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 11px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background-color: var(--history-bg);
+    color: var(--history-text);
+}
+
+.tab-btn.active {
+    background-color: var(--orange);
+    color: white;
+    border-color: var(--orange);
+}
+
+section {
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+#calculator {
+    background-color: var(--card);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#display {
+    background-color: var(--display);
+    color: var(--text);
+    font-size: 48px;
+    text-align: right;
+    padding: 20px;
+    margin: 0;
+    min-height: 58px;
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.keys button {
+    height: 70px;
+    border: none;
+    border-radius: 50px;
+    background-color: var(--btn);
+    color: var(--text);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.keys button:hover {
+    opacity: 0.85;
+}
+
+.keys button:active {
+    opacity: 0.65;
+}
+
+.keys .operator-btn {
+    background-color: var(--orange);
+}
+
+.history-box {
+    background-color: var(--history-bg);
+    color: var(--history-text);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.history-box h2 {
+    margin-top: 0;
+}
+
+#historyList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#historyList li {
+    padding: 10px 5px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+#clearHistoryBtn {
+    width: 100%;
+    padding: 11px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--orange);
+    color: white;
+    font-size: 16px;
+}
+
+.converter-box {
+    background-color: var(--card);
+    color: var(--text);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.converter-box h2 {
+    margin-top: 0;
+}
+
+.converter-box label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+.converter-box input,
+.converter-box select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background-color: var(--display);
+    color: var(--text);
+}
+
+.converter-box input.error {
+    border-color: red;
+}
+
+.converter-box small {
+    display: block;
+    color: #ff7373;
+    min-height: 18px;
+    margin-top: 5px;
+}
+
+#unitResult,
+#currencyResult {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    #display {
+        font-size: 40px;
+    }
+
+    .keys {
+        gap: 8px;
+        padding: 15px;
+    }
+
+    .keys button {
+        height: 62px;
+        font-size: 24px;
+    }
+}
